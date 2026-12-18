@@ -12,7 +12,7 @@ source "https://rubygems.org"
 
 # If you want to use GitHub Pages, remove the "gem "jekyll"" above and
 # uncomment the line below. To upgrade, run `bundle update github-pages`.
-gem "github-pages", "~> 207", group: :jekyll_plugins
+gem "github-pages", "~> 232", group: :jekyll_plugins
 
 # If you have any plugins, put them here!
 group :jekyll_plugins do
@@ -35,3 +35,6 @@ gem "kramdown-parser-gfm"
 
 
 gem "webrick", "~> 1.7"
+
+# Ruby 3.4 no longer ships bigdecimal as a default gem, and Liquid requires it.
+gem "bigdecimal", ">= 3.1"
