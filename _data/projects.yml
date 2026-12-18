@@ -9,6 +9,7 @@
 - title: pyROC
   image_path: /assets/images/pyroc.png
   description: Python package for calculating and comparing multiple AUROCs.
+  url: https://pypi.org/project/pyroc/
 - title: tableone
   image_path: /assets/images/table1.png
   description: Python package for creating "Table 1" summary statistics for a patient population.
