@@ -12,9 +12,12 @@ plugins:
   - jekyll-seo-tag
 
 # SEO tag
+# The url makes the canonical link, the sitemap and the share image absolute.
+url: https://lbulgarelli.github.io
 title: Lucas Bulgarelli
-description: Data Scientist & Engineer
+description: Data scientist working on clinical AI that is honest about what it knows, using hospital records from Brazil and the US.
 google_site_verification: aOpANQPhr4wfujF8HqSnPImTpgHuYREwR4yQ-pNvTBY
+# jekyll-seo-tag reads only this list, so keep it in step with _data/social.yml.
 social:
   name: Lucas Bulgarelli
   links:
@@ -32,5 +35,6 @@ defaults:
   values:
     image:
       path: /assets/images/banner.jpg
-      height: 1800
-      width: 945
+      # banner.jpg is 1800 wide and 945 tall.
+      height: 945
+      width: 1800

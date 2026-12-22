@@ -1,15 +1,23 @@
-- name: Github
+- name: GitHub
   image_path: /assets/images/github.png
   external_url: https://github.com/lbulgarelli
-- name: LinkedIn
-  image_path: /assets/images/linkedin.png
-  external_url: https://www.linkedin.com/in/lbulgarelli/
+  footer: true
 - name: Google Scholar
   image_path: /assets/images/scholar.png
   external_url: https://scholar.google.com/citations?user=vKfiYkcAAAAJ&hl=en
+  footer: true
+- name: LinkedIn
+  image_path: /assets/images/linkedin.png
+  external_url: https://www.linkedin.com/in/lbulgarelli/
+  footer: true
 - name: Twitter
   image_path: /assets/images/twitter.png
   external_url: https://twitter.com/l_bulgarelli
+  footer: true
 - name: Instagram
   image_path: /assets/images/instagram.png
   external_url: https://www.instagram.com/lbulgarelli_/
+  footer: true
+- name: Facebook
+  external_url: https://www.facebook.com/bulgarelli.lucas
+  footer: true
