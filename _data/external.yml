@@ -105,6 +105,31 @@ courses:
 articles:
   name: Articles
   list:
+    - title: "Assessment of Electronic Clinical Monitoring Systems in the Pediatric Intensive Care Unit: Prospective Concordance Study"
+      subtitle: JMIR Formative Research
+      year: 2026
+      authors: David Pham, Patricia Tachinardi, <strong>Lucas Bulgarelli</strong>, Wellington dos Reis Lucena, Eneida Mendonca, Colin Rogerson
+      url: https://doi.org/10.2196/93017
+    - title: "Association between nocturnal asthma, symptom severity, and clinical outcomes: a systematic review"
+      subtitle: Journal of Asthma
+      year: 2026
+      authors: Patricia Tachinardi, Gustavo Yano Callado, Julia M G Ferreira, Maria Celidonio Gutfreund, Isabele Pardo, Edson C D Lopes, <strong>Lucas Bulgarelli</strong>, Colin M Rogerson, Rodrigo Octavio Deliberato, Alexandre R Marra, Eneida A Mendonça
+      url: https://doi.org/10.1080/02770903.2026.2660319
+    - title: "1297: Matched Analysis of 10 mg/hr of Continuous Albuterol vs 15 mg/hr for Pediatric Critical Asthma"
+      subtitle: Critical Care Medicine
+      year: 2026
+      authors: Colin Rogerson, Daniel Riggins, <strong>Lucas Bulgarelli</strong>, Patricia Tachinardi, Wanzhu Tu, Eneida Mendonca
+      url: https://doi.org/10.1097/01.ccm.0001187184.90426.45
+    - title: "Federated analysis for critical care: opportunities and challenges for research"
+      subtitle: Critical Care Science
+      year: 2026
+      authors: Edson Cassius Duarte Lopes, <strong>Lucas Bulgarelli</strong>
+      url: https://doi.org/10.62675/2965-2774.20260263
+    - title: "Metagenomic next-generation sequencing in pediatric infectious disease diagnosis: A comprehensive systematic literature review and meta-analysis"
+      subtitle: Diagnostic Microbiology and Infectious Disease
+      year: 2025
+      authors: Maria Celidonio Gutfreund, Gustavo Yano Callado, Isabele Pardo, Mariana Kim Hsieh, Patrícia Deffune Celeghini, Gabriel O V Lopes, Pedro S Marra, Yan Runa Cheng, Takaaki Kobayashi, João Renato Rebello Pinho, José Roberto Generoso, <strong>Lucas Bulgarelli</strong>, Eneida A Mendonça, Rodrigo Octávio Deliberato, Deyvid Emanuel Amgarten, Fernanda de Mello Malta, Michael B Edmond, Alexandre R Marra
+      url: https://doi.org/10.1016/j.diagmicrobio.2025.117248
     - title: "Assessing Heterogeneity in the Treatment Effect of Neuromuscular Blockade According to Subphenotypes Determined by Clusters Derived From Clinical Characteristics of Patients With ARDS"
       subtitle: CHEST Critical Care
       year: 2025
