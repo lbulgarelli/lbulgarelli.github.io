@@ -1,6 +1,6 @@
 ---
 layout: default
-styles: [section, card, wave, hero, questions, entry]
+styles: [section, card, wave, hero, questions, claims, entry]
 ---
 
 {% comment %}Lead with the mission and use the Copan path for both photo and Work.{% endcomment %}
@@ -48,7 +48,7 @@ styles: [section, card, wave, hero, questions, entry]
           <use class="water" href="#copan-work-profile"/>
         </svg>
         <svg class="wave live" aria-hidden="true"><path class="water"/><path class="line"/></svg>
-        <h3>{{ question.title | escape }}</h3>
+        <h3{% if question.claims %} id="work-claims-question"{% endif %}>{{ question.title | escape }}</h3>
         <p class="quiet">{{ question.description | escape }}</p>
         <ul class="links">
           {% for link in question.links %}
@@ -61,8 +61,17 @@ styles: [section, card, wave, hero, questions, entry]
               </a>
             </li>
           {% endfor %}
+          {% comment %}List the claims card's button beside the links; the script enables it once the card works.{% endcomment %}
+          {% if question.claims %}
+            <li>
+              <button type="button" aria-expanded="false" aria-controls="work-claims" aria-describedby="work-claims-question" data-work-toggle disabled>
+                {{ question.claims.trigger | escape }} <span class="mark"></span>
+              </button>
+            </li>
+          {% endif %}
         </ul>
       </article>
+      {% if question.claims %}{% include work-claims.html claims=question.claims %}{% endif %}
     {% endfor %}
   </div>
 </section>
@@ -84,3 +93,4 @@ styles: [section, card, wave, hero, questions, entry]
 {% comment %}Defer the wave until the shared SVG paths are in the document.{% endcomment %}
 <script src="{{ '/assets/js/copan-ripple.js' | relative_url }}" type="module"></script>
 <script src="{{ '/assets/js/work-cards.js' | relative_url }}" type="module"></script>
+<script src="{{ '/assets/js/claims.js' | relative_url }}" type="module"></script>

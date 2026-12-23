@@ -89,6 +89,9 @@ export function workEdgeAt(distance, stripWidth, direction = 1) {
   return middle + depth * swellAt(angle, direction);
 }
 
+// Let an opening card run the wave and its line on, the same way scrolling down does.
+export const travel = { cycles: 0 };
+
 // Tell the Work cards when the wave has moved.
 let notifyWork = () => {};
 export function onWaveUpdate(listener) {
@@ -108,7 +111,7 @@ function buildContour(samples, direction) {
   return `M${coordinates.join(' ')}`;
 }
 
-function updateWave() {
+export function updateWave() {
   // Read scroll once so the line and shared contour update from the same position.
   isFrameQueued = false;
   const scrollPosition = Math.max(0, window.scrollY);
@@ -128,7 +131,7 @@ function updateWave() {
   }
 
   // Let the ends slide along the card borders so the wave keeps a continuous curvature.
-  currentPhase = radiansPerTurn * cycleProgress;
+  currentPhase = radiansPerTurn * (cycleProgress + travel.cycles);
   const portraitContour = buildContour(portraitSamples, 1);
 
   // Apply the sweep to its masks while preserving each mask's closure.

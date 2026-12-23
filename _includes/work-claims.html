@@ -1,0 +1,35 @@
+{% comment %}Hang a claims card from its question; the script melts the question's paint down into it.{% endcomment %}
+<div class="claims" id="work-claims" role="group" aria-label="{{ include.claims.label | escape }}" data-work-claims hidden inert>
+  {% comment %}Draw the melting paint, until the card's own background takes over.{% endcomment %}
+  <canvas data-melt aria-hidden="true"></canvas>
+  {% comment %}Carry the dark band and its line across the gap, above both cards.{% endcomment %}
+  <svg class="wave seam" aria-hidden="true">
+    <clipPath id="paint-seam"><rect x="0" y="-11.5" width="2000" height="13"/></clipPath>
+    <g><path class="water"/><path class="line"/></g>
+  </svg>
+  <div class="card">
+    <svg class="wave" aria-hidden="true">
+      <path class="water"/>
+      <path class="line"/>
+    </svg>
+    <div class="copy" data-claims>
+      <p class="quiet">{{ include.claims.scene | escape }}</p>
+      {% comment %}Use spans as buttons, because real buttons cannot wrap across lines with the sentence.{% endcomment %}
+      <p class="sentence">
+        {%- for claim in include.claims.sentence -%}
+          {{ claim.before | escape }}<span class="part" role="button" tabindex="0" aria-pressed="false" data-claim="{{ claim.support }}">{{ claim.part | escape }}</span>
+        {%- endfor -%}
+        {{ include.claims.ending | escape }}</p>
+      <p class="ask">{{ include.claims.question | escape }}</p>
+      {% comment %}Stack the sources in one place, so the card keeps its size whichever one shows.{% endcomment %}
+      <div class="sources" aria-live="polite">
+        <p class="quiet is-shown" data-claims-hint>{{ include.claims.hint | escape }}</p>
+        {% for claim in include.claims.sentence %}
+          <p data-claim-source><strong>{{ claim.part | escape }}</strong> <span class="quiet">{{ claim.source | escape }}</span></p>
+        {% endfor %}
+      </div>
+      <p class="ask">{{ include.claims.afterwards | escape }}</p>
+      <p class="quiet disclaimer">{{ include.claims.disclaimer | escape }}</p>
+    </div>
+  </div>
+</div>

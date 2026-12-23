@@ -13,6 +13,12 @@
     overflow: hidden;
     padding: clamp(16px, 2.6cqw, 24px) var(--wave-room) clamp(16px, 2.6cqw, 24px) var(--text-inset);
 
+    /* Square the corner that the open claims card hangs from, and keep its paint coming from behind the card. */
+    &.is-joined {
+      z-index: 1;
+      border-end-end-radius: 0;
+    }
+
     /* Scale question headings to keep them distinct from their summaries. */
     h3 {
       font-size: clamp(17px, 2.5cqw, 23px);
@@ -40,13 +46,18 @@
     .links {
       margin: 3px 0 -8px;
 
-      & a {
+      & :is(a, button) {
         color: var(--blue-accent);
         font-size: 13px;
         font-weight: 700;
         text-decoration: underline;
         text-decoration-color: color-mix(in srgb, var(--blue-accent) 60%, transparent);
         text-underline-offset: 3px;
+      }
+
+      /* Hide the claims card's button until the script can open it. */
+      & :disabled {
+        visibility: hidden;
       }
 
       /* Shift only the arrow so interacting with a link does not move its label. */

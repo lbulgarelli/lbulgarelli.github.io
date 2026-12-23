@@ -8,6 +8,7 @@ bio:
 
 # Pair each question with evidence the Work card can link directly.
 # A link has a url, or the title of the archive record whose url it reuses.
+# One question can have claims: a sentence whose parts readers can check. `support` is how solid a part's ink stays, in percent.
 questions:
   - title: How can more people take part in research?
     description: Better care won’t come from one solution. When a few people build, mostly a few benefit. When many take part, problems get solved faster, better, and for more people.
@@ -29,3 +30,25 @@ questions:
         url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8279424/
   - title: When should we trust what AI tells us?
     description: Most of us can’t check what an AI tells us. We go by how it sounds.
+    claims:
+      trigger: Where does this come from?
+      label: Where each part of an AI’s answer comes from
+      scene: "An AI sums up a patient:"
+      sentence:
+        - before: "“She "
+          part: has no allergies
+          source: Nobody asked. That line of her record is blank.
+          support: 24
+        - before: ", "
+          part: lives with her daughter
+          source: From a note written two years ago.
+          support: 52
+        - before: ", and "
+          part: will be ready to go home on Friday
+          source: Her doctors agreed on it this morning.
+          support: 100
+      ending: ".”"
+      question: Which part would you trust?
+      hint: Tap it to see where it came from.
+      afterwards: Did that change after you knew the source?
+      disclaimer: An invented example.
