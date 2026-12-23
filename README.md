@@ -21,6 +21,7 @@ Open http://127.0.0.1:4000. The `LC_ALL` setting stops Sass from failing on non-
 - `_data/social.yml`: profile links. `footer: true` puts a profile in the footer.
 - `_config.yml`: site title, description, url and the profile list for search engines. Keep its `social.links` in step with `_data/social.yml`.
 - `_layouts/` and `_includes/`: the page templates.
+- `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: the LB icon for browser tabs, older browsers and phone home screens. Change all three together.
 - `assets/css/`: one file per concept. `main.css` holds what every page shares; a layout lists the others it needs under `styles:` in its front matter. A class names one concept (`card`, `wave`, `links`), and the place it sits in overrides what differs there.
 - `assets/js/`: the scripts. `copan-ripple.js` moves the wave, `work-cards.js` draws it across the Work cards and opens the claims card, `paint-film.js` simulates the paint that melts down into it, `paint-melt.js` draws that paint, and `claims.js` shows where each part of the sentence came from. `easing.js` and `color.js` hold what several of them share.
 

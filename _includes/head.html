@@ -2,7 +2,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {% seo %}
-<link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+{% comment %}Offer the .ico for older browsers, a sharp icon for the rest, and a larger one for phone home screens.{% endcomment %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}" sizes="32x32">
+<link rel="icon" href="{{ '/favicon.svg' | relative_url }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ '/apple-touch-icon.png' | relative_url }}">
 {% comment %}Preload the main font file so text paints in Manrope without a swap.{% endcomment %}
 <link rel="preload" href="{{ '/assets/fonts/manrope-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
