@@ -17,7 +17,9 @@ exclude:
 # The url makes the canonical link, the sitemap and the share image absolute.
 url: https://lbulgarelli.github.io
 title: Lucas Bulgarelli
-description: Data scientist working on clinical AI that is honest about what it knows, using hospital records from Brazil and the US.
+# The tagline follows the name in the story's browser tab. The description is what search results and shared links show.
+tagline: More honest AI for health care
+description: I’m trying to build health care AI that asks before it answers, is honest about what it doesn’t know, and lets everyone in.
 google_site_verification: aOpANQPhr4wfujF8HqSnPImTpgHuYREwR4yQ-pNvTBY
 # jekyll-seo-tag reads only this list, so keep it in step with _data/social.yml.
 social:

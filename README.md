@@ -19,7 +19,7 @@ Open http://127.0.0.1:4000. The `LC_ALL` setting stops Sass from failing on non-
 - `_data/home.yml`: the mission line, About text and Work questions. A Work link can use `record: <title>` to reuse the address of an Index entry. `claims:` under a question holds the sentence that readers can check part by part; only one question can have one for now.
 - `_data/*.yml`: the Index entries (publications, projects, books, events, courses, media, education). `external.yml` holds all of them except projects, work and education.
 - `_data/social.yml`: profile links. `footer: true` puts a profile in the footer.
-- `_config.yml`: site title, description, url and the profile list for search engines. Keep its `social.links` in step with `_data/social.yml`.
+- `_config.yml`: site title, tagline, description, url and the profile list for search engines. Keep its `social.links` in step with `_data/social.yml`.
 - `_layouts/` and `_includes/`: the page templates.
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`: the LB icon for browser tabs, older browsers and phone home screens. Change all three together.
 - `assets/css/`: one file per concept. `main.css` holds what every page shares; a layout lists the others it needs under `styles:` in its front matter. A class names one concept (`card`, `wave`, `links`), and the place it sits in overrides what differs there.
