@@ -246,18 +246,37 @@
     margin-top: 22px;
     padding: 12px 20px;
     border-radius: 99px;
+
+    /* Keep the button small on phones, so the mission above it stands out. */
+    @media (max-width: 600px) {
+      margin-top: 14px;
+      padding: 9px 16px;
+      font-size: 14px;
+    }
   }
 
   /* Let the points write this line on the canvas. The text stays here for screen readers and for measuring. */
   .mission {
     max-width: 11em;
     -webkit-text-fill-color: transparent;
+
+    /* Fill the width of a phone, so nothing else on the page looks as big. */
+    @media (max-width: 600px) {
+      font-size: clamp(28px, 8.8vw, 40px);
+    }
   }
 
   h1 {
     margin-top: 30px;
     font-size: 19px;
     font-weight: 400;
+
+    /* Make the name a small signature on phones, as heavy as the other small lines. */
+    @media (max-width: 600px) {
+      margin-top: 22px;
+      font-size: 14px;
+      font-weight: 600;
+    }
   }
 
   /* Without scripts nothing can move, so show the words one after another. */
