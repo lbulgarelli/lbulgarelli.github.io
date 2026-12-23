@@ -1,0 +1,7 @@
+{% comment %}Use a native disclosure so archive groups support keyboard interaction without JavaScript.{% endcomment %}
+<details>
+  <summary>{{ include.title | escape }} <span class="mark"></span></summary>
+  <div class="entries">
+    {% include archive-entries.html entries=include.entries %}
+  </div>
+</details>

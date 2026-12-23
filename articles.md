@@ -1,7 +1,6 @@
 ---
 layout: external
-authors: lbulgarelli
-description: Lucas Bulgarelli's Books
+description: Lucas Bulgarelli's Articles
 author: lbulgarelli
 external: articles
 ---

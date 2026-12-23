@@ -1,0 +1,44 @@
+{% comment %}Render the same entries on the homepage and the direct archive pages. The heading level follows the page: h3 under the homepage's h2, h2 under an archive page's h1.{% endcomment %}
+{% assign heading = include.heading | default: 'h3' %}
+{% for entry in include.entries %}
+  {% assign entry_title = entry.title | strip %}
+  {% unless entry_title == '' %}
+    {% comment %}Resolve both URL fields and combine optional metadata into one line.{% endcomment %}
+    {% assign destination = entry.url | default: entry.uri %}
+    {% capture metadata %}
+      {{- entry.subtitle -}}
+      {%- if entry.year -%}
+        {%- if entry.subtitle and entry.subtitle != '' %} · {% endif -%}
+        {{- entry.year -}}
+      {%- endif -%}
+      {%- if entry.location %} · {{ entry.location }}{% endif -%}
+    {% endcapture %}
+    {% assign metadata = metadata | strip %}
+    <article class="entry" data-year="{{ entry.year | escape }}">
+      {% if metadata != '' %}
+        <p class="citation">{{ metadata | escape }}</p>
+      {% endif %}
+      {% comment %}Use the same title markup for records with and without an external link.{% endcomment %}
+      <{{ heading }}>
+        {% if destination %}
+          <a href="{{ destination | escape }}" target="_blank" rel="noopener noreferrer">
+            {{ entry_title | escape }} <span aria-hidden="true">↗</span>
+          </a>
+        {% else %}
+          {{ entry_title | escape }}
+        {% endif %}
+      </{{ heading }}>
+      {% comment %}Show the details supplied by the record and load archive images only where requested.{% endcomment %}
+      {% if entry.description %}
+        <p class="quiet">{{ entry.description | escape }}</p>
+      {% endif %}
+      {% comment %}Escape the author list, then restore only the bold tag used for Lucas's own name.{% endcomment %}
+      {% if entry.authors %}
+        <p class="quiet">{{ entry.authors | escape | replace: '&lt;strong&gt;', '<strong>' | replace: '&lt;/strong&gt;', '</strong>' }}</p>
+      {% endif %}
+      {% if include.images and entry.image %}
+        <img loading="lazy" src="{{ entry.image | relative_url }}" alt="">
+      {% endif %}
+    </article>
+  {% endunless %}
+{% endfor %}

@@ -1,0 +1,6 @@
+# Keep the homepage introduction editable without touching the layout.
+# Each entry is one paragraph of the About.
+bio:
+  - I enjoy figuring out how things work, and sometimes that means asking questions in places that aren’t prepared to answer them.
+  - But when it comes to the decisions that affect our lives, like the ones about our health or our jobs, we shouldn’t be left in the dark. We should know what’s going on, get to ask why, and help shape what that means for us.
+  - I think AI can help with that, but only if it’s honest about what it doesn’t know. Otherwise, it’s just one more voice telling us what to do. That’s the part I work on.

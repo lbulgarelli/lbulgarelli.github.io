@@ -1,0 +1,26 @@
+---
+layout: default
+styles: [section, entry]
+---
+
+{% comment %}Say what Lucas believes here and put his full background in the index.{% endcomment %}
+<section class="section" id="about" aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+  <div class="bio">
+    {% for paragraph in site.data.home.bio %}<p>{{ paragraph | escape }}</p>{% endfor %}
+  </div>
+</section>
+
+{% comment %}Read the existing data for the complete by-format index.{% endcomment %}
+<section class="section" id="index" aria-labelledby="index-heading">
+  <h2 id="index-heading">Index</h2>
+  <div>
+    {% include archive-disclosure.html title="Publications" entries=site.data.external.articles.list %}
+    {% include archive-disclosure.html title="Projects & software" entries=site.data.projects %}
+    {% include archive-disclosure.html title="Books & chapters" entries=site.data.external.books.list %}
+    {% include archive-disclosure.html title="Talks & events" entries=site.data.external.events.list %}
+    {% include archive-disclosure.html title="Teaching" entries=site.data.external.courses.list %}
+    {% include archive-disclosure.html title="Media appearances" entries=site.data.external.media.list %}
+    {% include career-record.html %}
+  </div>
+</section>

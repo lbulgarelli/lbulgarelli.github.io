@@ -1,0 +1,27 @@
+{% comment %}Group appointments and education in the same disclosure because both describe background.{% endcomment %}
+<details>
+  <summary>Appointments &amp; education <span class="mark"></span></summary>
+  <div class="entries">
+    <section>
+      <h3>Appointments</h3>
+      {% for entry in site.data.work %}
+        <div class="entry">
+          <p>{{ entry.position | escape }}</p>
+          <p class="quiet">
+            {% if entry.department %}{{ entry.department | escape }}, {% endif %}
+            {{ entry.institution | escape }}
+          </p>
+        </div>
+      {% endfor %}
+    </section>
+    <section>
+      <h3>Education</h3>
+      {% for entry in site.data.education %}
+        <div class="entry">
+          <p>{{ entry.title | escape }}</p>
+          <p class="quiet">{{ entry.institution | escape }} · {{ entry.year | escape }}</p>
+        </div>
+      {% endfor %}
+    </section>
+  </div>
+</details>

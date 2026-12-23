@@ -1,6 +1,3 @@
-# Set theme
-remote_theme: lbulgarelli/personal-website
-
 # Data
 name: Lucas Bulgarelli
 image: /assets/images/me.jpeg
@@ -10,6 +7,10 @@ plugins:
   - jekyll-mentions
   - jekyll-sitemap
   - jekyll-seo-tag
+
+# Keep local working files out of the generated site.
+exclude:
+  - private
 
 # SEO tag
 # The url makes the canonical link, the sitemap and the share image absolute.

@@ -1,0 +1,207 @@
+/* Serve Manrope from this site. One variable file per script covers every weight the page uses; Manrope is licensed under the SIL Open Font License, which allows this. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Add the accented Latin letters that the basic file lacks, such as those in some co-authors' names. */
+@font-face {
+  font-family: "Manrope";
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("../fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* Give light and dark mode the same color roles so components share one palette. */
+:root {
+  color-scheme: light dark;
+
+  /* Keep the original palette anchors separate from their UI roles. */
+  --warm-paper: #f7f3ea;
+  --xray-ink: #17303b;
+  --deep-blue: #1b5d7a;
+  --brick-red: #a92f1c;
+
+  /* Share a hue across dark surfaces and reserve higher chroma for the hero and links. */
+  --sea-hue: 228;
+  --page-background: light-dark(var(--warm-paper), #171f1e);
+  --text-color: light-dark(var(--xray-ink), var(--warm-paper));
+  --secondary-text-color: light-dark(#4d6162, oklch(80% .028 var(--sea-hue)));
+  --blue-accent: light-dark(var(--deep-blue), oklch(84% .074 var(--sea-hue)));
+  --brick-accent: light-dark(var(--brick-red), #ff9478);
+  --divider-color: light-dark(#c8d7de, oklch(41% .035 var(--sea-hue)));
+  --panel-background: light-dark(#e2ecf0, oklch(30% .036 var(--sea-hue)));
+  /* Share the space at the sides of the page, and between a card's edge and its text. */
+  --page-gutter: clamp(18px, 5.2%, 54px);
+  --text-inset: clamp(16px, 3cqw, 28px);
+}
+
+/* Count padding and borders inside each element's declared width. */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* Set the baseline text and link treatment before component styles. */
+body {
+  font: 15px/1.55 Manrope, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--page-background);
+  color: var(--text-color);
+  margin: 0;
+
+  /* Remove browser margins so each component owns its spacing. */
+  & :is(h1, h2, h3, p, figure) {
+    margin: 0;
+  }
+
+  /* Let links inherit their section color until a component gives them a distinct role. */
+  a {
+    color: inherit;
+    text-decoration: none;
+
+    /* Underline hovered links so the interaction has a cue beyond color. */
+    &:hover {
+      color: var(--blue-accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}
+
+/* Drop the browser's own look, so each place decides what its buttons look like. */
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Quiet the text that supports something more important beside it. */
+.quiet {
+  color: var(--secondary-text-color);
+}
+
+/* Lay links out in a row that wraps, each one tall enough to tap. */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  /* Keep an arrow or a mark beside its label. */
+  & :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+  }
+}
+
+/* Draw a plus on anything that opens. */
+.mark {
+  position: relative;
+  width: 9px;
+  height: 9px;
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 4px;
+    height: 1px;
+    background: currentColor;
+  }
+
+  &::after {
+    rotate: 90deg;
+  }
+
+  /* Leave only the minus while it is open. */
+  :is([aria-expanded="true"], [open] > summary) > &::after {
+    display: none;
+  }
+}
+
+/* Use one reading width to size the content and trigger responsive layouts. */
+.shell {
+  max-width: 1120px;
+  margin-inline: auto;
+  container: site / inline-size;
+
+  /* Align the main content with the header and footer gutters. */
+  main {
+    padding-inline: var(--page-gutter);
+  }
+
+  /* Spread the groups at the top and bottom of the page, and let them wrap. */
+  header, footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    padding: 13px var(--page-gutter);
+  }
+
+  /* Keep the archive navigation compact beside the initials. */
+  header {
+    padding-block: 18px;
+
+    .links {
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* Center the initials in a round link back to the homepage. */
+    .home {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--panel-background);
+      color: var(--brick-accent);
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -.07em;
+      white-space: nowrap;
+
+      &:hover {
+        color: var(--blue-accent);
+      }
+    }
+  }
+
+  /* Use quieter text to mark where the main content ends. */
+  footer {
+    color: var(--secondary-text-color);
+    font-size: 13px;
+  }
+}
+
+/* Center a page that is only a title and what follows it. */
+.page {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-block: 2rem 3.5rem;
+
+  /* Scale the title with the page while preserving its prominence. */
+  h1 {
+    font-size: clamp(32px, 6cqw, 64px);
+    line-height: 1.05;
+    letter-spacing: -.065em;
+  }
+}

@@ -1,0 +1,143 @@
+/* Let the titles do the work in a compact record. The padding is 3px less than it looks because each title link adds 3px above and below. */
+.entry {
+  padding-block: 12px;
+  border-block-end: 1px solid var(--divider-color);
+
+  /* Omit the trailing divider because the enclosing group supplies its own boundary. */
+  &:last-child {
+    border-block-end: 0;
+  }
+
+  /* Use a compact title style so entries are easy to scan. */
+  & :is(h2, h3) {
+    font-size: 16px;
+    line-height: 1.35;
+    font-weight: 650;
+
+    /* Pad single-line titles so each link is at least 24px tall (WCAG 2.2 target size). */
+    a {
+      display: inline-block;
+      padding-block: 3px;
+    }
+
+    /* Keep the external-link marker attached to the end of the title. */
+    span {
+      color: var(--blue-accent);
+      font: 14px/1 sans-serif;
+      white-space: nowrap;
+    }
+  }
+
+  /* Highlight citation details above the title. */
+  .citation {
+    color: var(--blue-accent);
+    font-size: 12px;
+    font-weight: 650;
+    margin-block-end: 5px;
+  }
+
+  /* Keep descriptions and author lines secondary to the title. */
+  .quiet {
+    font-size: 13px;
+    margin-block-start: 4px;
+
+    /* Make the author's own name stand out from the co-authors. */
+    strong {
+      color: var(--text-color);
+      font-weight: 650;
+    }
+  }
+
+  /* Limit images so the publication text remains the focus. */
+  img {
+    display: block;
+    max-width: min(100%, 200px);
+    max-height: 120px;
+    object-fit: contain;
+    margin-block-start: 10px;
+  }
+}
+
+/* Fold a group of entries away behind its name, without a custom accordion. */
+details {
+  border-block-start: 1px solid var(--divider-color);
+
+  /* Close the list with a divider after the final group. */
+  &:last-child {
+    border-block-end: 1px solid var(--divider-color);
+  }
+
+  /* Keep the name easy to tap, with its mark at the far end. */
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 44px;
+    padding-block: 6px;
+    padding-inline-end: 5px;
+    list-style: none;
+    color: var(--blue-accent);
+    font-size: 14px;
+    font-weight: 700;
+
+    /* Hide the native WebKit marker because the mark replaces it. */
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  /* Indent the entries under the name of their group. */
+  .entries {
+    padding-inline-start: 12px;
+    margin-block-end: 8px;
+  }
+
+  /* Tighten entries here so longer lists stay compact. */
+  .entry {
+    padding-block: 8px;
+
+    & :is(h2, h3) {
+      font-size: 14px;
+    }
+  }
+
+  /* Tell appointments from education when both share a group. */
+  section {
+    + section {
+      margin-block-start: 17px;
+    }
+
+    > h3 {
+      font-size: 14px;
+      margin-block-start: 12px;
+      color: var(--blue-accent);
+    }
+
+    /* Distinguish each role or degree from its institution line. */
+    .entry {
+      p:first-of-type {
+        font-weight: 650;
+      }
+    }
+  }
+}
+
+/* Choose one year of a whole archive page. */
+.page {
+  .links {
+    margin-block: 1rem;
+    border-block-end: 1px solid var(--divider-color);
+
+    a {
+      color: var(--blue-accent);
+      font-weight: 650;
+    }
+
+    /* Underline the active year so the current filter is visible without relying on color. */
+    & [aria-current="page"] {
+      color: var(--text-color);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{% comment %}Keep the head in one place. Each layout lists the styles it adds to main.css.{% endcomment %}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{% seo %}
+<link rel="icon" href="{{ '/favicon.ico' | relative_url }}">
+{% comment %}Preload the main font file so text paints in Manrope without a swap.{% endcomment %}
+<link rel="preload" href="{{ '/assets/fonts/manrope-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+{% for style in layout.styles %}
+  <link rel="stylesheet" href="{{ style | prepend: '/assets/css/' | append: '.css' | relative_url }}">
+{% endfor %}

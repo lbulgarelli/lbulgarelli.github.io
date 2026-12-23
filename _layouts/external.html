@@ -1,0 +1,20 @@
+---
+layout: default
+styles: [entry]
+---
+
+{% comment %}Preserve direct access and year-filter links for the existing archives.{% endcomment %}
+{% assign section = site.data.external[page.external] %}
+{% assign years = section.list | map: 'year' | compact | uniq | sort | reverse %}
+{% comment %}List years from the archive records so each filter has an entry to show.{% endcomment %}
+<section class="page" aria-labelledby="archive-heading" data-archive>
+  <h1 id="archive-heading">{{ section.name | escape }}</h1>
+  <nav class="links" aria-label="Filter by year">
+    <a href="{{ page.url | relative_url }}" data-filter-year="">All</a>
+    {% for year in years %}
+      <a href="{{ page.url | relative_url }}?year={{ year | append: '' | uri_escape }}" data-filter-year="{{ year | escape }}">{{ year }}</a>
+    {% endfor %}
+  </nav>
+  {% include archive-entries.html entries=section.list images=true heading='h2' %}
+</section>
+<script src="{{ '/assets/js/archive-years.js' | relative_url }}" defer></script>

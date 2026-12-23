@@ -1,0 +1,39 @@
+/* Align section headings and their content down a single reading column. */
+.section {
+  display: grid;
+  grid-template-columns: minmax(172px, .85fr) minmax(0, 2.65fr);
+  gap: 10px clamp(16px, 3.7cqw, 42px);
+  align-items: start;
+  padding-block: clamp(23px, 4.5cqw, 46px);
+  scroll-margin-block-start: 12px;
+
+  /* Use brick for section headings so readers can scan the main sections. */
+  > h2 {
+    color: var(--brick-accent);
+    font-size: clamp(24px, 3.35cqw, 35px);
+    line-height: 1.12;
+    font-weight: 800;
+    letter-spacing: -.065em;
+  }
+
+  /* Space the About like a card without a background, so its text lines up with the text in the cards. */
+  .bio {
+    padding-inline: var(--text-inset);
+    font-size: clamp(17px, 1.8cqw, 18px);
+    line-height: 1.6;
+
+    /* Leave a little less than a line between paragraphs. */
+    p + p {
+      margin-block-start: 1em;
+    }
+  }
+
+  /* Place headings above their content when the reading area narrows, and line the About up with its own. */
+  @container site (max-width: 615px) {
+    grid-template-columns: minmax(0, 1fr);
+
+    .bio {
+      padding-inline: 0;
+    }
+  }
+}
