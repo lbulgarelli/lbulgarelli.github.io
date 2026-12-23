@@ -1,0 +1,75 @@
+/* Stack one card per question; one wave runs through them all. */
+.questions {
+  /* Keep the text in every card here clear of the wave on the right. */
+  --wave-room: clamp(36px, 7.6cqw, 82px);
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  display: grid;
+  gap: 10px;
+
+  .question {
+    isolation: isolate;
+    overflow: hidden;
+    padding: clamp(16px, 2.6cqw, 24px) var(--wave-room) clamp(16px, 2.6cqw, 24px) var(--text-inset);
+
+    /* Scale question headings to keep them distinct from their summaries. */
+    h3 {
+      font-size: clamp(17px, 2.5cqw, 23px);
+      line-height: 1.27;
+      letter-spacing: -.038em;
+    }
+
+    /* Leave a small gap so the summary reads under its question. */
+    > p {
+      margin-block-start: 6px;
+    }
+
+    /* Keep the wave behind the text. */
+    .wave {
+      z-index: -1;
+    }
+
+    /* Show each card's own still wave until the script draws the shared one over the whole card. */
+    .still {
+      inset-inline-start: auto;
+      width: clamp(46px, 11.2cqw, 122px);
+    }
+
+    /* Underline the evidence so readers can find and open it. */
+    .links {
+      margin: 3px 0 -8px;
+
+      & a {
+        color: var(--blue-accent);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: underline;
+        text-decoration-color: color-mix(in srgb, var(--blue-accent) 60%, transparent);
+        text-underline-offset: 3px;
+      }
+
+      /* Shift only the arrow so interacting with a link does not move its label. */
+      @media (prefers-reduced-motion: no-preference) {
+        a {
+          span {
+            transition: transform 180ms ease;
+          }
+
+          &:is(:hover, :focus-visible) {
+            span {
+              transform: translate(2px, -2px);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  /* Keep the still wave in the layout once the live one is drawn, because its width sets the live one's. */
+  &.is-live {
+    .still {
+      visibility: hidden;
+    }
+  }
+}

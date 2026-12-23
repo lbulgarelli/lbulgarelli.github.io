@@ -5,3 +5,27 @@ bio:
   - I enjoy figuring out how things work, and sometimes that means asking questions in places that aren’t prepared to answer them.
   - But when it comes to the decisions that affect our lives, like the ones about our health or our jobs, we shouldn’t be left in the dark. We should know what’s going on, get to ask why, and help shape what that means for us.
   - I think AI can help with that, but only if it’s honest about what it doesn’t know. Otherwise, it’s just one more voice telling us what to do. That’s the part I work on.
+
+# Pair each question with evidence the Work card can link directly.
+# A link has a url, or the title of the archive record whose url it reuses.
+questions:
+  - title: How can more people take part in research?
+    description: Better care won’t come from one solution. When a few people build, mostly a few benefit. When many take part, problems get solved faster, better, and for more people.
+    links:
+      - title: MIMIC-IV dataset
+        url: https://physionet.org/content/mimiciv/3.1/
+      - title: BRAX dataset
+        url: https://physionet.org/content/brax/1.1.0/
+      - title: Chapter on building research databases
+        record: Building Electronic Health Record Databases for Research
+  - title: Is each patient getting the care that suits them best?
+    description: What’s good for one patient may not be good for the next. Care that fits the person starts with understanding what they need, and why.
+    links:
+      - title: Ventilator pressure study
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11489450/
+      - title: Neuromuscular blockade study
+        url: https://doi.org/10.1016/j.chstcc.2025.100197
+      - title: Women and ventilation study
+        url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8279424/
+  - title: When should we trust what AI tells us?
+    description: Most of us can’t check what an AI tells us. We go by how it sounds.

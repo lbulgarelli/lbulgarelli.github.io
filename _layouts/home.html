@@ -1,6 +1,6 @@
 ---
 layout: default
-styles: [section, card, wave, hero, entry]
+styles: [section, card, wave, hero, questions, entry]
 ---
 
 {% comment %}Lead with the mission and use the Copan path for both photo and Work.{% endcomment %}
@@ -35,6 +35,38 @@ styles: [section, card, wave, hero, entry]
   </div>
 </section>
 
+{% comment %}Put links to the underlying work beside each question.{% endcomment %}
+<section class="section" id="work" aria-labelledby="work-heading">
+  <h2 id="work-heading">Work</h2>
+  <div class="questions">
+    {% comment %}Gather every archive record a Work link can refer to by title.{% endcomment %}
+    {% assign records = site.data.projects | concat: site.data.external.books.list | concat: site.data.external.events.list %}
+    {% for question in site.data.home.questions %}
+      <article class="question card">
+        {% comment %}Show still artwork until the script draws one wave through every card.{% endcomment %}
+        <svg class="wave still" viewBox="-102 0 224 420" preserveAspectRatio="none" aria-hidden="true">
+          <use class="water" href="#copan-work-profile"/>
+        </svg>
+        <svg class="wave live" aria-hidden="true"><path class="water"/><path class="line"/></svg>
+        <h3>{{ question.title | escape }}</h3>
+        <p class="quiet">{{ question.description | escape }}</p>
+        <ul class="links">
+          {% for link in question.links %}
+            {% comment %}Reuse the archive record's url unless the link gives its own.{% endcomment %}
+            {% assign record = records | where: 'title', link.record | first %}
+            {% assign link_url = link.url | default: record.url %}
+            <li>
+              <a href="{{ link_url | escape }}" target="_blank" rel="noopener noreferrer">
+                {{ link.title | escape }} <span aria-hidden="true">↗</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </article>
+    {% endfor %}
+  </div>
+</section>
+
 {% comment %}Read the existing data for the complete by-format index.{% endcomment %}
 <section class="section" id="index" aria-labelledby="index-heading">
   <h2 id="index-heading">Index</h2>
@@ -51,3 +83,4 @@ styles: [section, card, wave, hero, entry]
 
 {% comment %}Defer the wave until the shared SVG paths are in the document.{% endcomment %}
 <script src="{{ '/assets/js/copan-ripple.js' | relative_url }}" type="module"></script>
+<script src="{{ '/assets/js/work-cards.js' | relative_url }}" type="module"></script>
