@@ -2,8 +2,7 @@
 {% for entry in include.entries %}
   {% assign entry_title = entry.title | strip %}
   {% unless entry_title == '' %}
-    {% comment %}Resolve both URL fields and combine optional metadata into one line.{% endcomment %}
-    {% assign destination = entry.url | default: entry.uri %}
+    {% comment %}Combine the optional metadata into one line.{% endcomment %}
     {% capture metadata %}
       {{- entry.subtitle -}}
       {%- if entry.year -%}
@@ -19,8 +18,8 @@
       {% endif %}
       {% comment %}Use the same title markup for records with and without an external link.{% endcomment %}
       <h3>
-        {% if destination %}
-          <a href="{{ destination | escape }}" target="_blank" rel="noopener noreferrer">
+        {% if entry.url %}
+          <a href="{{ entry.url | escape }}" target="_blank" rel="noopener noreferrer">
             {{ entry_title | escape }} <span aria-hidden="true">↗</span>
           </a>
         {% else %}

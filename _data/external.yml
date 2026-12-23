@@ -45,7 +45,7 @@ events:
       year: 2019
       location: Sao Paulo, Brazil
       authors: <strong>Lucas Bulgarelli</strong>
-    - title: Building Eletronic Health Records Databases
+    - title: Building Electronic Health Records Databases
       subtitle: Jornadas de Innovación en Salud Digital
       year: 2018
       location: Buenos Aires, Argentina
@@ -56,14 +56,13 @@ events:
       year: 2018
       location: Paris, France
       authors: <strong>Lucas Bulgarelli</strong>
-      uri: http://blogs.aphp.fr/dat-icu/
     - title: MIT-HIAE Datathon in Healthcare
       subtitle: Mentor
       year: 2017
       location: Sao Paulo, Brazil
       authors: <strong>Lucas Bulgarelli</strong>
       url: https://www.einstein.br/pesquisa/ultimas-noticias/mit-hiae-datathon-in-healthcare
-    - title: Hacking Hackatons
+    - title: Hacking Hackathons
       subtitle: Mentor
       year: 2016
       location: Cambridge, MA, U.S.
@@ -74,15 +73,15 @@ courses:
     - title: "HST.953: Collaborative Data Science in Medicine"
       subtitle: Faculty, Harvard-MIT Health Sciences & Technology
       year: 2019
-      url: https://criticaldata.mit.edu/blog/2019/08/06/hst-953-2019/
+      url: https://github.com/MIT-LCP/2019-hst-953
     - title: Collaborative Data Science for Healthcare
       subtitle: Organizer, MIT edX
       year: 2019
-      url: https://www.edx.org/course/collaborative-data-science-for-healthcare
+      url: https://openlearninglibrary.mit.edu/courses/course-v1:MITx+HST.953x+3T2020/about
     - title: Global Health Informatics to Improve Quality of Care
       subtitle: Organizer, MIT edX
       year: 2016
-      url: https://www.edx.org/course/global-health-informatics-to-improve-quality-of-ca
+      url: https://openlearninglibrary.mit.edu/courses/course-v1:MITx+HST.936x+1T2019/about
 articles:
   list:
     - title: "Assessment of Electronic Clinical Monitoring Systems in the Pediatric Intensive Care Unit: Prospective Concordance Study"
@@ -209,7 +208,7 @@ articles:
       subtitle: Current Treatment Options in Infectious Diseases
       year: 2019
       authors: Fabrício Torres de Carvalho, Roberto Rabello Filho, <strong>Lucas Bulgarelli</strong>, Ary Serpa Neto, Rodrigo Octavio Deliberato
-      url: https://url.springer.com/article/10.1007/s40506-019-0178-z
+      url: https://link.springer.com/article/10.1007/s40506-019-0178-z
     - title: An evaluation of the influence of body mass index on severity scoring.
       subtitle: Critical Care Medicine
       year: 2019
