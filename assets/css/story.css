@@ -98,6 +98,13 @@
     line-height: 1.4;
     letter-spacing: 0;
     text-wrap: balance;
+
+    /* Fit it on one line on phones, so it reads as a label and not as part of the message. The heavier weight keeps it easy to read this small. */
+    @media (max-width: 600px) {
+      margin-bottom: 10px;
+      font-size: clamp(12.3px, 3.42vw, 15px);
+      font-weight: 600;
+    }
   }
 
   /* Fill the page with a single line. */
@@ -127,6 +134,21 @@
     strong {
       color: var(--brick-accent);
       white-space: nowrap;
+    }
+
+    /* On phones, use the page's full width and keep the words small enough for one line each. */
+    @media (max-width: 600px) {
+      padding-inline: 24px;
+
+      p {
+        font-size: clamp(17px, 4.85vw, 21px);
+        line-height: 1.2;
+      }
+    }
+
+    /* Start higher on small, short screens, like a closed foldable, to leave room for the advice. */
+    @media (max-width: 600px) and (max-height: 640px) {
+      padding-top: 13vh;
     }
   }
 
@@ -186,6 +208,28 @@
         padding: 10px 15px;
         font-size: 16px;
       }
+    }
+
+    /* Tighten them further on short screens, like a closed foldable, and keep the question below the name. */
+    @media (max-height: 640px) {
+      gap: 6px;
+      padding-top: max(10vh, 58px);
+
+      .lead {
+        margin-bottom: 6px;
+      }
+
+      p:not(.lead), button {
+        padding: 7px 14px;
+        font-size: 15px;
+        line-height: 1.35;
+      }
+    }
+
+    /* On a phone held sideways, start the talk beside the name, so its end stays clear of the people left out. */
+    @media (max-height: 450px) {
+      gap: 5px;
+      padding-top: 20px;
     }
   }
 

@@ -8,7 +8,7 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const part = (s, a, b) => ease(clamp((s - a) / (b - a)));
 const mix = (a, b, t) => a + (b - a) * t;
 const scenes = [...document.querySelectorAll('.scene')], said = $('.question');
-let W, H, dots = [], drops = [], waves, floor, deep, people, s = 0, taken = 0, pours = [], c = 0, glide, lights, reds, reddening, picked = [], furthest, p = 0, groups = [], ink, line = [], grain;
+let W, H, small, dots = [], drops = [], waves, floor, deep, people, s = 0, taken = 0, pours = [], c = 0, glide, lights, reds, reddening, picked = [], furthest, p = 0, groups = [], ink, line = [], grain;
 
 // List the spots that some drawn text covers, in random order.
 function inkOf(pen) {
@@ -41,15 +41,29 @@ function paper() {
 // Fill the water evenly with people, and decide which part of the sentence reaches each one.
 function layout() {
   W = canvas.clientWidth; H = canvas.clientHeight;
-  const small = W < 600, ratio = Math.min(devicePixelRatio || 1, 2);
+  // Count a phone as small when it's held sideways too.
+  small = W < 600 || H < 450;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
   canvas.width = W * ratio; canvas.height = H * ratio; ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
 
-  // Spell the advice, as large as the page allows.
-  const pen = paper(), lines = W < 700 ? ['Drink more', 'water.'] : ['Drink more water.'];
+  // Put the floor just past the bottom edge, so the water fills the page to the end. On short
+  // screens, keep the water low enough for the talk and the people left out to fit above it.
+  const round = small ? 21 : 30, lowest = selector => Math.max(...[...document.querySelectorAll(selector)].map(e => e.getBoundingClientRect().bottom));
+  floor = H + 6; deep = clamp(floor - lowest('.chat > *') - round * 2 - 6 - H * .03, H * .2, H * .37);
+
+  // Spell the advice as large as it fits between the words above it and the names of the people
+  // left out, on one line or two. The water is about half as deep while the advice is up.
+  const pen = paper(), names = Math.max(...[...$('.out').children].map(e => e.offsetHeight));
+  const above = lowest('.caption > p') + 36, below = floor - deep * .52 - H * .03 - round * 2 - 18 - names - 12;
   pen.font = '800 100px Manrope, sans-serif';
-  const size = Math.min(W * .88 / Math.max(...lines.map(l => pen.measureText(l).width)) * 100, 150);
+  const fits = (W < 700 ? [['Drink more', 'water.'], ['Drink more water.']] : [['Drink more water.']]).map(lines => {
+    const tall = (lines.length - 1) * 1.05 + .85, wide = Math.max(...lines.map(l => pen.measureText(l).width)) / 100;
+    return { lines, tall, size: Math.min(W * .88 / wide, Math.max(below - above, 30) / tall, 150) };
+  });
+  const { lines, tall: high, size } = fits.reduce((a, b) => b.size > a.size ? b : a), half = high * size / 2;
+  const center = Math.max(above + half, Math.min(H * .47, below - half));
   pen.font = `800 ${size}px Manrope, sans-serif`; pen.textAlign = 'center'; pen.textBaseline = 'middle';
-  lines.forEach((l, i) => pen.fillText(l, W / 2, H * .47 + (i - (lines.length - 1) / 2) * size * 1.05));
+  lines.forEach((l, i) => pen.fillText(l, W / 2, center + (i - (lines.length - 1) / 2) * size * 1.05));
   const advice = inkOf(pen);
   // Find where the page puts each word of the last sentence, then share its spots out evenly.
   const total = small ? 2800 : 6800, spell = small ? 950 : 2300, gold = small ? 600 : 1500, others = small ? 600 : 1500;
@@ -70,8 +84,6 @@ function layout() {
   const isAsks = at => !isLast(at) && at[0] >= box.left && at[1] >= base - tall * .77;
   const word = kept.filter(isAsks), early = kept.filter(at => !isLast(at) && !isAsks(at)), last = kept.filter(isLast);
 
-  // Put the floor just past the bottom edge, so the water fills the page to the end.
-  floor = H + 6; deep = H * .37;
   const long = Math.max(W * .55, 430);
   // Long waves travel faster than short ones, and none of them can move the floor up or down.
   waves = [[1, .036, 0], [.53, .014, 2.1], [.29, .006, 4.4]].map(([size, height, start]) => {
@@ -134,7 +146,6 @@ function layout() {
   seats.slice(0, small ? 130 : 480).forEach((at, i) => seat(at, true, [red, yellow, blues][i % 3], red, blues));
 
   // Gather the people left out into round drops, one for each name, evenly spaced inside.
-  const round = small ? 21 : 30;
   groups = [...$('.out').children].map((e, i, all) => {
     const x = W * (i + .5) / all.length;
     return { e, round, middle: person(x, 0), start: i * .08, people: Array.from({ length: crowd }, (_, n) => {
@@ -232,7 +243,7 @@ function draw(now) {
   // turn, and again in the talk, so scrolling plays the talk forwards and backwards.
   p += (scrollY / H - p) * (still ? 1 : .14);
   s = p - clamp(p - 3.45, 0, .9) - clamp(p - 5.5, 0, .9); c = clamp((p - 5.5) / .9);
-  const t = still ? 0 : now / 1000, small = W < 600;
+  const t = still ? 0 : now / 1000;
 
   scenes.forEach(e => {
     const a = Math.min(part(s, +e.dataset.in, +e.dataset.in + .22), 1 - part(s, +e.dataset.out, +e.dataset.out + .22));
