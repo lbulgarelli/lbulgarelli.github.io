@@ -105,11 +105,6 @@ courses:
 articles:
   name: Articles
   list:
-    - title: ""
-      subtitle: 
-      year: 
-      authors: 
-      url: 
     - title: "Assessing Heterogeneity in the Treatment Effect of Neuromuscular Blockade According to Subphenotypes Determined by Clusters Derived From Clinical Characteristics of Patients With ARDS"
       subtitle: CHEST Critical Care
       year: 2025
@@ -145,6 +140,11 @@ articles:
       year: 2022
       authors: Eduardo Pontes Reis, Joselisa Paiva, Maria Carolina Bueno da Silva, Guilherme Alberto Sousa Ribeiro, Victor Fornasiero Paiva, <strong>Lucas Bulgarelli</strong>, Henrique Lee, Paulo Victor dos Santos, Vanessa Brito, Lucas Amaral, Gabriel Beraldo, Jorge Nebhan Haidar Filho, Gustavo Teles, Gilberto Szarf, Tom Pollard, Alistair Johnson, Leo Anthony Celi, Edson Amaro
       url: https://www.nature.com/articles/s41597-022-01608-8
+    - title: "Identification of acute respiratory distress syndrome subphenotypes de novo using routine clinical data: a retrospective analysis of ARDS clinical trials"
+      subtitle: BMJ Open
+      year: 2022
+      authors: Abhijit Duggal, Rachel Kast, Emily Van Ark, <strong>Lucas Bulgarelli</strong>, Matthew T Siuba, Jeff Osborn, Diego Ariel Rey, Fernando G Zampieri, Alexandre Biasi Cavalcanti, Israel Maia, Denise M Paisani, Ligia N Laranjeira, Ary Serpa Neto, Rodrigo Octávio Deliberato
+      url: https://doi.org/10.1136/bmjopen-2021-053297
     - title: "281: Subphenotypes in COVID-19 ARDS: Secondary Analysis of a Randomized Clinical Trial"
       subtitle: Critical Care Medicine
       year: 2022
@@ -154,17 +154,17 @@ articles:
       subtitle: Critical Care Medicine
       year: 2022
       authors: Rachel Kast, <strong>Lucas Bulgarelli</strong>, Emily Van Ark, Jeff Osborn, Diego Rey, Abhijit Duggal, Matthew Siuba, Alexandre Biasi, Fernando Zampieri, Israel Maia, Denise Paisani, Ligia Laranjeira, Ary Serpa Neto, Rodrigo Deliberato
-      url: https://journals.lww.com/ccmjournal/Citation/2022/01001/12__HETEROGENEITY_OF_EFFECT_OF_PEEP_STRATEGY_BY.14.aspx
+      url: https://doi.org/10.1097/01.ccm.0000806516.49603.81
     - title: "1089: Heterogeneity of Effect of Cisatracurium by Subphenotypes Derived from Clinical Data in ARDS"
       subtitle: Critical Care Medicine
       year: 2022
       authors: <strong>Lucas Bulgarelli</strong>, Rachel Kast, Emily Van Ark, Jeff Osborn, Diego Rey, Matthew Siuba, Abhijit Duggal, Ary Serpa Neto, Rodrigo Deliberato
-      url: https://journals.lww.com/ccmjournal/Citation/2022/01001/1089__HETEROGENEITY_OF_EFFECT_OF_CISATRACURIUM_BY.1055.aspx
+      url: https://doi.org/10.1097/01.ccm.0000810680.58068.53
     - title: "1124: Heterogeneity of Effect of Nutrition Strategies by Subphenotypes Derived from Clinical Data in ARDS"
       subtitle: Critical Care Medicine
       year: 2022
       authors: <strong>Lucas Bulgarelli</strong>, Rachel Kast, Emily Van Ark, Jeff Osborn, Matthew Siuba, Abhijit Duggal, Ary Serpa Neto, Diego Rey, Rodrigo Deliberato
-      url: https://journals.lww.com/ccmjournal/Citation/2022/01001/1124__HETEROGENEITY_OF_EFFECT_OF_NUTRITION.1090.aspx
+      url: https://doi.org/10.1097/01.ccm.0000810820.41408.fb
     - title: "Impact of sex on use of low tidal volume ventilation in invasively ventilated ICU patients—A mediation analysis using two observational cohorts"
       subtitle: PLoS ONE
       year: 2021
@@ -175,11 +175,6 @@ articles:
       year: 2021
       authors: Aline Mela Dos Reis, Thais Dias Midega, Rodrigo Octavio Deliberato, Alistair EW Johnson, <strong>Lucas Bulgarelli</strong>, Thiago Domingos Correa, Leo Anthony Celi, Paolo Pelosi, Marcelo Gama de Abreu, Marcus J Schultz, Ary Serpa Neto
       url: https://atm.amegroups.com/article/view/69149/html
-    - title: "Identification of Acute Respiratory Distress Syndrome subphenotypes denovo using routine clinical data: a retrospective analysis of ARDS clinical trials"
-      subtitle: medRxiv
-      year: 2021
-      authors: Abhijit Duggal, Emily Van Ark, <strong>Lucas Bulgarelli</strong>, Matthew Siuba, Jeff Osborn, Deigo Rey, Fernando G Zampieri, Alexandre B Cavalcanti, Israel S Maia, Denise M Paisani, Ligia N Laranjeira, Ary Serpa Neto, Rodrigo Octavio Deliberato
-      url: https://www.medrxiv.org/content/10.1101/2021.07.08.21260102v1.full.pdf
     - title: "1269: Acute Physiology and Chronic Health Evaluation IV in Septic Patients With and Without Cancer"
       subtitle: Critical Care Medicine
       year: 2021
@@ -204,7 +199,7 @@ articles:
       subtitle: Critical Care Medicine
       year: 2019
       authors: <strong>Lucas Bulgarelli</strong>, Rodrigo Octavio Deliberato, David J Stone, Leo Anthony Celi, Alistair EW Johnson
-      url: https://scholar.google.com/scholar?oi=bibs&cluster=7175555952777157906&btnI=1&hl=en
+      url: https://doi.org/10.1097/CCM.0000000000003786
     - title: "Procalcitonin as a Diagnostic, Therapeutic, and Prognostic Tool: a Critical Review"
       subtitle: Current Treatment Options in Infectious Diseases
       year: 2019
