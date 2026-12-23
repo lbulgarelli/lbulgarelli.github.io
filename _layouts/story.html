@@ -1,0 +1,23 @@
+---
+styles: [story]
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include head.html %}
+  </head>
+  <body class="story">
+    {% comment %}Draw the sea and everyone in it here, under the words.{% endcomment %}
+    <canvas aria-hidden="true"></canvas>
+    {% comment %}Say whose site this is from the first screen. The script hides it once the ending shows the name.{% endcomment %}
+    <a class="name" href="{{ '/about/' | relative_url }}">{{ site.name | escape }}</a>
+    <a class="skip quiet" href="{{ '/about/' | relative_url }}#index">Just the papers</a>
+
+    <main>
+      {{ content }}
+    </main>
+
+    <p class="hint">Scroll <span aria-hidden="true">↓</span></p>
+    <script src="{{ '/assets/js/story.js' | relative_url }}" type="module"></script>
+  </body>
+</html>

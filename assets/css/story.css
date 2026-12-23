@@ -1,0 +1,257 @@
+/* Tell the story that opens the site on one still page, while a very tall body gives it room to scroll. */
+.story {
+  --people: light-dark(#7fa9bd, #4a7f9b);
+  --you: light-dark(#a86f00, #ffcf5a);
+  /* What you say is gold, like you in the sea, a touch darker in light mode so the words stay easy to read. */
+  --said: light-dark(#966300, #ffcf5a);
+  height: 1050vh;
+  line-height: normal;
+
+  & :focus-visible {
+    outline: 3px solid var(--brick-accent);
+    outline-offset: 3px;
+  }
+
+  /* Use the tallest height a phone can show, so the story doesn't jump when its toolbar slides away. */
+  canvas, main {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100lvh;
+  }
+
+  /* Let the script read the color of the people in the sea from here. */
+  canvas {
+    color: var(--people);
+  }
+
+  /* Mark the reader with gold. */
+  .you {
+    color: var(--you);
+  }
+
+  /* Keep the name and the way to the papers in the top corners the whole way. */
+  .name, .skip {
+    position: fixed;
+    z-index: 2;
+    top: 22px;
+    font-size: 15px;
+  }
+
+  .name {
+    left: 24px;
+    color: inherit;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Let readers in a hurry go straight to the papers. */
+  .skip {
+    right: 24px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  /* Show one hint for the whole page. It sits on the page's own color, so it reads well over the dots. */
+  .hint {
+    position: fixed;
+    z-index: 2;
+    bottom: 24px;
+    left: 50%;
+    translate: -50% 0;
+    padding: 8px 16px;
+    border-radius: 99px;
+    background: var(--page-background);
+    font-size: 15px;
+    font-weight: 600;
+    pointer-events: none;
+
+    span {
+      display: inline-block;
+      margin-left: 4px;
+
+      @media (prefers-reduced-motion: no-preference) {
+        animation: nudge 1.6s ease-in-out infinite;
+      }
+    }
+  }
+
+  /* Stack the scenes in the same place; the script shows one at a time. */
+  .scene {
+    position: absolute;
+    inset: 0;
+    padding: 0 max(24px, 8vw);
+    display: grid;
+    place-content: center;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  /* Open each scene with a small line that says what it's about, above the big words. */
+  .lead {
+    margin-bottom: 14px;
+    font-size: clamp(16px, 1.5vw, 19px);
+    font-weight: 400;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-wrap: balance;
+  }
+
+  /* Fill the page with a single line. */
+  .big {
+    max-width: 13em;
+    margin-inline: auto;
+    font-size: clamp(30px, 6.4vw, 84px);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  /* Leave the lower half of the page to the sea. */
+  .caption {
+    align-content: start;
+    padding-top: 15vh;
+
+    p {
+      font-size: clamp(23px, 3vw, 36px);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -.02em;
+      text-wrap: balance;
+    }
+
+    strong {
+      color: var(--brick-accent);
+      white-space: nowrap;
+    }
+  }
+
+  /* Name the people left out; the script keeps each name above its group. */
+  .out {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: max-content;
+      max-width: min(21vw, 200px);
+      font-size: clamp(12px, 1.2vw, 16px);
+      font-weight: 700;
+      line-height: 1.2;
+      opacity: 0;
+    }
+  }
+
+  /* Show the talk as messages, the answers on the left and what you say on the right. */
+  .chat {
+    align-content: start;
+    justify-content: center;
+    grid-template-columns: min(640px, 86vw);
+    gap: 10px;
+    padding-top: 10vh;
+    text-align: left;
+
+    h2 {
+      text-align: center;
+    }
+
+    p {
+      justify-self: start;
+      padding: 14px 18px;
+      border-radius: 20px 20px 20px 5px;
+      background: var(--panel-background);
+      font-size: 18px;
+      line-height: 1.45;
+    }
+
+    button {
+      justify-self: end;
+      padding: 12px 18px;
+      border-radius: 20px 20px 5px 20px;
+      line-height: 1.4;
+    }
+
+    /* Tighten the messages so the talk stays clear of the sea on phones. */
+    @media (max-width: 600px) {
+      gap: 9px;
+
+      p, button {
+        padding: 10px 15px;
+        font-size: 16px;
+      }
+    }
+  }
+
+  /* Share one gold between the things you say and the way on to the regular site. */
+  button, .more {
+    background: var(--said);
+    color: var(--page-background);
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .more {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 20px;
+    border-radius: 99px;
+  }
+
+  /* Let the points write this line on the canvas. The text stays here for screen readers and for measuring. */
+  .mission {
+    max-width: 11em;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h1 {
+    margin-top: 30px;
+    font-size: 19px;
+    font-weight: 400;
+  }
+
+  /* Without scripts nothing can move, so show the words one after another. */
+  @media (scripting: none) {
+    height: auto;
+
+    canvas, .hint {
+      display: none;
+    }
+
+    main, .scene {
+      position: static;
+      height: auto;
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .scene {
+      padding-block: 60px;
+    }
+
+    .out {
+      li {
+        position: static;
+        margin-inline: auto;
+        opacity: 1;
+      }
+    }
+
+    .mission {
+      -webkit-text-fill-color: currentColor;
+    }
+  }
+}
+
+/* Dip the hint's arrow, as if pointing down the page. */
+@keyframes nudge {
+  50% {
+    transform: translateY(4px);
+  }
+}

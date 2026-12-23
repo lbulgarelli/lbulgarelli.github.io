@@ -1,0 +1,41 @@
+---
+layout: story
+---
+{% comment %}Give each scene the part of the scroll it shows in, from data-in to data-out.{% endcomment %}
+<section class="scene" data-in="-1" data-out="1.3">
+  <p class="lead quiet">You’ve probably asked an AI a health question.</p>
+  <p class="big question">I keep getting headaches. What should I do?</p>
+</section>
+
+<section class="scene caption" data-in="2.35" data-out="2.95">
+  <h2 class="lead quiet">Is each patient getting the care that suits them best?</h2>
+  <p>The answer might help a lot of people.<br>AI didn’t ask if you’re <strong>one of them</strong>.</p>
+</section>
+
+<section class="scene caption" data-in="3.2" data-out="3.75">
+  <h2 class="lead quiet">How can more people take part in research?</h2>
+  <p class="few">Some people keep getting left out.<br>Someone has to let them in.</p>
+  <ul class="out">
+    <li>Older people</li>
+    <li>Black and Latino people</li>
+    <li>Pregnant women</li>
+    <li>People with disabilities</li>
+  </ul>
+</section>
+
+{% comment %}Show each message once the talk has scrolled as far as its data-at.{% endcomment %}
+<section class="scene chat" data-in="4.15" data-out="5.2" aria-live="polite">
+  <h2 class="lead quiet">When should we trust what AI tells us?</h2>
+  <p>Drink more water.</p>
+  <button type="button">How do you know I don’t drink enough?</button>
+  <p data-at=".18">I don’t, I should have asked. How much water do you drink?</p>
+  <button type="button" data-at=".32">About eight glasses a day.</button>
+  <p data-at=".64">Then water may not be the problem. When do your headaches start?</p>
+</section>
+
+{% comment %}Keep the mission's words in this order; the script writes the part after "asks" last.{% endcomment %}
+<section class="scene" data-in="7.35" data-out="99">
+  <p class="big mission">I’m trying to build AI that <span class="you">asks</span>,<br>and lets everyone in.</p>
+  <h1 class="quiet">{{ site.name | escape }}</h1>
+  <p><a class="more" href="{{ '/about/' | relative_url }}">More about me <span aria-hidden="true">→</span></a></p>
+</section>

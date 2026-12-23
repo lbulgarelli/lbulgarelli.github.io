@@ -3,6 +3,9 @@ layout: default
 styles: [section, card, wave, hero, questions, claims, entry]
 ---
 
+{% comment %}The story opens the site, so offer a way back to it first.{% endcomment %}
+<p class="links back quiet"><a href="{{ '/' | relative_url }}"><span aria-hidden="true">←</span> The headache story</a></p>
+
 {% comment %}Lead with the mission and use the Copan path for both photo and Work.{% endcomment %}
 <div class="hero card">
   {% comment %}Keep the name and mission together in the hero text column.{% endcomment %}

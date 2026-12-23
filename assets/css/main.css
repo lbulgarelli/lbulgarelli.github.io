@@ -143,6 +143,12 @@ button {
   /* Align the main content with the header and footer gutters. */
   main {
     padding-inline: var(--page-gutter);
+
+    /* Offer a way back above the page's own content. */
+    .back {
+      margin-block: 8px 2px;
+      font-size: 14px;
+    }
   }
 
   /* Spread the groups at the top and bottom of the page, and let them wrap. */
@@ -164,7 +170,7 @@ button {
       font-weight: 700;
     }
 
-    /* Center the initials in a round link back to the homepage. */
+    /* Center the initials in a round link back to the regular site. */
     .home {
       display: inline-flex;
       align-items: center;

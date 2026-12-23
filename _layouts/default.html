@@ -6,14 +6,14 @@
   <body id="top">
     {% comment %}Keep the navigation, content, and footer within the shared reading width.{% endcomment %}
     <div class="shell">
-      {% comment %}Open the homepage directly on the hero. Direct archive visits retain section links.{% endcomment %}
+      {% comment %}Open the about page directly on the hero. Direct archive visits retain section links.{% endcomment %}
       {% unless page.layout == 'home' %}
         <header>
-          <a class="home" href="{{ '/' | relative_url }}" aria-label="{{ site.name | escape }}, home">LB</a>
+          <a class="home" href="{{ '/about/' | relative_url }}" aria-label="{{ site.name | escape }}, about">LB</a>
           <nav class="links" aria-label="Main navigation">
-            <a href="{{ '/' | relative_url }}#about">About</a>
-            <a href="{{ '/' | relative_url }}#work">Work</a>
-            <a href="{{ '/' | relative_url }}#index">Index</a>
+            <a href="{{ '/about/' | relative_url }}#about">About</a>
+            <a href="{{ '/about/' | relative_url }}#work">Work</a>
+            <a href="{{ '/about/' | relative_url }}#index">Index</a>
           </nav>
         </header>
       {% endunless %}
@@ -34,6 +34,7 @@
         </nav>
         <nav class="links" aria-label="Page navigation">
           {% if page.layout == 'home' %}<a href="#index">Index</a>{% endif %}
+          <a href="{{ '/' | relative_url }}">The headache story</a>
           <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
         </nav>
       </footer>
