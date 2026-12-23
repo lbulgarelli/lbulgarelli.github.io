@@ -38,7 +38,8 @@ defaults:
     path: ""
   values:
     image:
-      path: /assets/images/banner.jpg
-      # banner.jpg is 1800 wide and 945 tall.
-      height: 945
-      width: 1800
+      # Shared links show this picture. It has the size Facebook and LinkedIn ask for.
+      path: /assets/images/share.png
+      height: 630
+      width: 1200
+      alt: "I keep getting headaches. What should I do? Drink more water."
