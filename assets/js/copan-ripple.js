@@ -102,6 +102,9 @@ export function onWaveUpdate(listener) {
 const motionPreference = window.matchMedia('(prefers-reduced-motion: no-preference)');
 let isFrameQueued = false;
 
+// Ease toward the scroll position, because iPhones report a dragged page only about ten times a second.
+let shownScroll = Math.max(0, window.scrollY);
+
 function buildContour(samples, direction) {
   // Turn each sample into a point on the band or the line at the current phase.
   const coordinates = samples.map(({ y, angle }) => {
@@ -117,8 +120,13 @@ export function updateWave() {
   const scrollPosition = Math.max(0, window.scrollY);
   const allowsMotion = motionPreference.matches;
 
-  // Place the scroll position within its cycle; scrolling down advances it and up reverses it.
-  const cycleProgress = (scrollPosition % scrollDistancePerCycle) / scrollDistancePerCycle;
+  // Cover part of the distance left in each frame, until the wave has caught up with the page.
+  shownScroll += (scrollPosition - shownScroll) * 0.14;
+  if (Math.abs(scrollPosition - shownScroll) < 0.5) shownScroll = scrollPosition;
+  else queueWaveUpdate();
+
+  // Place that position within its cycle; scrolling down advances it and up reverses it.
+  const cycleProgress = (shownScroll % scrollDistancePerCycle) / scrollDistancePerCycle;
 
   // Restore the static Copan artwork when motion is disabled.
   if (!allowsMotion) {
