@@ -1,6 +1,5 @@
 books:
   name: Books & Chapters
-  limit: 4
   list:
     - title: Building Electronic Health Record Databases for Research
       subtitle: Leveraging Data Science for Global Health
@@ -16,7 +15,6 @@ books:
       image: /assets/images/tic-2017.png
 media:
   name: Media
-  limit: 4
   list:
     - title: Engenharia de Machine Learning na saúde
       subtitle: Podcast (Portuguese), dados&saúde
@@ -38,7 +36,6 @@ media:
       image: /assets/images/estudonoexterior.png
 events:
   name: Events
-  limit: 4
   list:
     - title: "MIMIC: Beyond the ICU"
       subtitle: MIMIA'19
@@ -89,7 +86,6 @@ events:
       image: /assets/images/sana.png
 courses:
   name: Courses
-  limit: 4
   list:
     - title: "HST.953: Collaborative Data Science in Medicine"
       subtitle: Faculty, Harvard-MIT Health Sciences & Technology
@@ -108,7 +104,6 @@ courses:
       image: /assets/images/edx.png
 articles:
   name: Articles
-  limit: 4
   list:
     - title: ""
       subtitle: 

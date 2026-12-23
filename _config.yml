@@ -1,10 +1,7 @@
 # Data
 name: Lucas Bulgarelli
 image: /assets/images/me.jpeg
-position: Data Scientist & Engineer
-email: lucas1@mit.edu
 plugins:
-  - jekyll-mentions
   - jekyll-sitemap
   - jekyll-seo-tag
 
