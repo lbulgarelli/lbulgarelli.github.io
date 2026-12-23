@@ -1,4 +1,5 @@
 # Keep the homepage introduction editable without touching the layout.
+mission: I’m working on clinical AI that’s more honest about what it knows.
 # Each entry is one paragraph of the About.
 bio:
   - I enjoy figuring out how things work, and sometimes that means asking questions in places that aren’t prepared to answer them.

@@ -1,0 +1,7 @@
+/* Set text apart on a rounded panel. Each kind of card adds its own space and color. */
+.card {
+  position: relative;
+  min-width: 0;
+  border-radius: 26px;
+  background: var(--panel-background);
+}

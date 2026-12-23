@@ -1,0 +1,181 @@
+/* Pair the mission and portrait so the card reads as one composition. */
+.hero {
+  --mission-color: #d3e6ef;
+  --corner: min(36px, 8cqw);
+  display: grid;
+  grid-template-columns: 1.06fr minmax(0, .94fr);
+  align-items: center;
+  border-radius: var(--corner);
+  /* The photo occupies 47% of the hero and its upper corner is 40 by 40 in 400 by 420 units. */
+  border-start-end-radius: 4.7% 9.52381%;
+  /* Keep the text legible against its deep blue in either appearance. */
+  background: light-dark(#174359, oklch(37% .064 var(--sea-hue)));
+  color: var(--warm-paper);
+
+  /* Inset the copy on the text side while keeping the photo seam clear. */
+  .copy {
+    position: relative;
+    padding: clamp(24px, 5.5cqw, 62px);
+    padding-inline-end: 0;
+  }
+
+  /* Scale the name with the card width so it remains the primary heading. */
+  h1 {
+    font-size: clamp(42px, 8.25cqw, 90px);
+    line-height: .99;
+    font-weight: 800;
+    letter-spacing: -.09em;
+    margin-block-end: 20px;
+
+    /* Place the surname on its own line so the name keeps its intended rhythm. */
+    span {
+      display: block;
+    }
+  }
+
+  /* Limit the mission width so it reads as a short statement below the name. */
+  .mission {
+    max-width: 25ch;
+    color: var(--mission-color);
+    font-size: clamp(17px, 2.4cqw, 24px);
+    line-height: 1.4;
+    font-weight: 500;
+    letter-spacing: -.025em;
+  }
+
+  /* Layer the portrait mask and the wave's line around the same edge. */
+  .portrait {
+    position: relative;
+    align-self: stretch;
+    min-height: 324px;
+    /* Let the line cross onto the card while keeping the photo's lower corner. */
+    clip-path: inset(-1px -1px 0 -13px round 0 0 var(--corner) 0);
+
+    /* Keep the wave's shared shapes out of the layout, and their lines the same width at any size. */
+    .shapes {
+      position: absolute;
+      width: 0;
+      height: 0;
+
+      path {
+        vector-effect: non-scaling-stroke;
+      }
+    }
+
+    /* Clip the photo independently so the line can extend past it. */
+    .mask {
+      position: absolute;
+      inset: 0;
+      container-type: size;
+      overflow: hidden;
+      clip-path: url(#copan-curve);
+    }
+
+    /* Position the portrait by its eye midpoint so the focus survives resizing. */
+    img {
+      /* The eye midpoint is approximately (282, 216) on the 560 × 560 source. */
+      --portrait-eye-midpoint-x: .503571;
+      --portrait-eye-midpoint-y: .385714;
+      /* At 40% height the original edge, scaled horizontally, is x = 8.0574 of 400. */
+      --portrait-eye-target-x: 51.0072cqw;
+      --portrait-eye-target-y: 40cqh;
+      /* Take the smallest square that covers all four edges with the eyes on this target. */
+      --portrait-cover-size: max(
+        calc(var(--portrait-eye-target-x) / var(--portrait-eye-midpoint-x)),
+        calc((100cqw - var(--portrait-eye-target-x)) / (1 - var(--portrait-eye-midpoint-x))),
+        calc(var(--portrait-eye-target-y) / var(--portrait-eye-midpoint-y)),
+        calc((100cqh - var(--portrait-eye-target-y)) / (1 - var(--portrait-eye-midpoint-y)))
+      );
+      position: absolute;
+      display: block;
+      max-width: none;
+      width: var(--portrait-cover-size);
+      height: var(--portrait-cover-size);
+      left: calc(var(--portrait-eye-target-x) - var(--portrait-cover-size) * var(--portrait-eye-midpoint-x));
+      top: calc(var(--portrait-eye-target-y) - var(--portrait-cover-size) * var(--portrait-eye-midpoint-y));
+
+      /* Relax the wide portrait zoom without moving its focal point, only where motion is welcome. */
+      @media (prefers-reduced-motion: no-preference) {
+        @supports (animation-timeline: scroll(root block)) and (animation-range: 0px 240px) {
+          @container site (min-width: 616px) {
+            transform-origin: calc(100% * var(--portrait-eye-midpoint-x)) calc(100% * var(--portrait-eye-midpoint-y));
+            animation: portrait-settle 1s linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0px 240px;
+          }
+        }
+      }
+    }
+  }
+
+  /* Use the lighter hero accent so the line reads against the deep blue. */
+  .wave {
+    opacity: .7;
+
+    .line {
+      stroke: var(--mission-color);
+    }
+
+    /* Keep the line for the stacked layout away while the photo sits beside the text. */
+    &.below {
+      display: none;
+    }
+  }
+
+  /* Stack the photo above the copy when they no longer fit side by side, with the wave as their seam. */
+  @container site (max-width: 615px) {
+    /* Tell the wave script the photo's wave now runs sideways, so Work keeps its own phase. */
+    --copan-stacked: 1;
+    grid-template-columns: minmax(0, 1fr);
+    overflow: hidden;
+    border-radius: var(--corner);
+
+    /* Keep side and bottom breathing room around the copy. */
+    .copy {
+      padding: 12px clamp(23px, 6.5cqw, 38px) 28px;
+    }
+
+    /* Reduce the name size so both lines fit on narrow screens. */
+    h1 {
+      font-size: clamp(42px, 11cqw, 67px);
+    }
+
+    .portrait {
+      grid-row: 1;
+      min-height: clamp(248px, 78cqw, 360px);
+      clip-path: none;
+
+      /* Use the rotated mask so the wave forms the lower edge of the photo. */
+      .mask {
+        clip-path: url(#copan-mobile-curve);
+      }
+
+      /* Center the eyes across the full-width phone portrait. */
+      img {
+        --portrait-eye-target-x: 50cqw;
+      }
+    }
+
+    /* Swap the line beside the photo for the one along its lower edge. */
+    .wave.beside {
+      display: none;
+    }
+
+    .wave.below {
+      display: block;
+    }
+  }
+}
+
+/* Match the initial portrait zoom to the scale used by the scroll animation. */
+@keyframes portrait-settle {
+  /* Start slightly zoomed in so the portrait can settle as the user scrolls. */
+  from {
+    transform: scale(1.07);
+  }
+
+  /* Finish at the authored crop once the scroll range is complete. */
+  to {
+    transform: scale(1);
+  }
+}

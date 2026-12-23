@@ -1,0 +1,19 @@
+{% comment %}Define one Copan sweep and scale its masks for the portrait and Work cards.{% endcomment %}
+<svg class="shapes" aria-hidden="true" focusable="false">
+  <defs>
+    {% assign copan_sweep = "M15.68 420C22.68 395 27.72 371 30.8 347C40.04 280 13.72 255 8.96 201C1.12 110 39.48 84 30.24 0" %}
+    <path id="copan-sweep" data-copan-contour d="{{ copan_sweep }}"/>
+    <path id="copan-line" d="{{ copan_sweep }}"/>
+    <path id="copan-profile" data-copan-contour
+          d="{{ copan_sweep }}H360A40 40 0 0 1 400 40V420"/>
+    {% comment %}Give the Work cards a still copy to show until the script continues the photo's wave there.{% endcomment %}
+    <path id="copan-work-profile" d="{{ copan_sweep }}H400V420Z"/>
+    <clipPath id="copan-curve" clipPathUnits="objectBoundingBox">
+      <use href="#copan-profile" transform="scale(.0025 .00238095238)"/>
+    </clipPath>
+    {% comment %}Rotate the same sweep to the lower edge of a full-width phone portrait.{% endcomment %}
+    <clipPath id="copan-mobile-curve" clipPathUnits="objectBoundingBox">
+      <path data-copan-contour d="{{ copan_sweep }}H400V420Z" transform="matrix(0 -.0025 .00238095238 0 0 1)"/>
+    </clipPath>
+  </defs>
+</svg>

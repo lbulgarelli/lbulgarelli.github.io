@@ -1,7 +1,31 @@
 ---
 layout: default
-styles: [section, entry]
+styles: [section, card, wave, hero, entry]
 ---
+
+{% comment %}Lead with the mission and use the Copan path for both photo and Work.{% endcomment %}
+<div class="hero card">
+  {% comment %}Keep the name and mission together in the hero text column.{% endcomment %}
+  <div class="copy">
+    {% assign name = site.name | split: ' ' %}
+    <h1>{{ name | first | escape }} <span>{{ name | last | escape }}</span></h1>
+    <p class="mission">{{ site.data.home.mission | escape }}</p>
+  </div>
+  <figure class="portrait">
+    {% comment %}Define one Copan sweep and scale its masks for the portrait and Work card.{% endcomment %}
+    {% include copan-defs.html %}
+    {% comment %}Mask the photo separately so the wave's line can cross onto the card background.{% endcomment %}
+    <div class="mask">
+      <img src="{{ site.image | relative_url }}" alt="{{ site.name | escape }}" width="886" height="886">
+    </div>
+    <svg class="wave beside" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true">
+      <use class="line" href="#copan-line"/>
+    </svg>
+    <svg class="wave below" viewBox="0 0 420 400" preserveAspectRatio="none" aria-hidden="true">
+      <use class="line" href="#copan-line" transform="matrix(0 -1 1 0 0 400)"/>
+    </svg>
+  </figure>
+</div>
 
 {% comment %}Say what Lucas believes here and put his full background in the index.{% endcomment %}
 <section class="section" id="about" aria-labelledby="about-heading">
@@ -24,3 +48,6 @@ styles: [section, entry]
     {% include career-record.html %}
   </div>
 </section>
+
+{% comment %}Defer the wave until the shared SVG paths are in the document.{% endcomment %}
+<script src="{{ '/assets/js/copan-ripple.js' | relative_url }}" type="module"></script>
