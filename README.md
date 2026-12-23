@@ -15,9 +15,9 @@ Open http://127.0.0.1:4000. The `LC_ALL` setting stops Sass from failing on non-
 
 ## Where things live
 
-- `index.html`, `_layouts/story.html`, `assets/css/story.css`, `assets/js/story.js`: the story that opens the site. Its text is in `index.html`. The rest of the site starts at `/about/` (`about.md`).
+- `index.html`, `_layouts/story.html`, `assets/css/story.css`, `assets/js/story.js`: the story that opens the site. Its text is in `index.html`. The only other page is `/about/` (`about.md`).
 - `_data/home.yml`: the mission line, About text and Work questions. A Work link can use `record: <title>` to reuse the address of an Index entry. `claims:` under a question holds the sentence that readers can check part by part; only one question can have one for now.
-- `_data/*.yml`: the Index entries (publications, projects, books, events, courses, media, education). `external.yml` holds the entries that have their own pages.
+- `_data/*.yml`: the Index entries (publications, projects, books, events, courses, media, education). `external.yml` holds all of them except projects, work and education.
 - `_data/social.yml`: profile links. `footer: true` puts a profile in the footer.
 - `_config.yml`: site title, description, url and the profile list for search engines. Keep its `social.links` in step with `_data/social.yml`.
 - `_layouts/` and `_includes/`: the page templates.
@@ -27,5 +27,4 @@ Open http://127.0.0.1:4000. The `LC_ALL` setting stops Sass from failing on non-
 
 ## Notes
 
-- Images shown in the archive are displayed at most 200px wide, so keep them to about 640px on the longest side.
 - Run a build before pushing: `bundle exec jekyll build`.

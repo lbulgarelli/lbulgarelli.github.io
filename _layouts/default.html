@@ -6,7 +6,7 @@
   <body id="top">
     {% comment %}Keep the navigation, content, and footer within the shared reading width.{% endcomment %}
     <div class="shell">
-      {% comment %}Open the about page directly on the hero. Direct archive visits retain section links.{% endcomment %}
+      {% comment %}Open the about page directly on the hero. The missing-page notice gets links back into the site.{% endcomment %}
       {% unless page.layout == 'home' %}
         <header>
           <a class="home" href="{{ '/about/' | relative_url }}" aria-label="{{ site.name | escape }}, about">LB</a>

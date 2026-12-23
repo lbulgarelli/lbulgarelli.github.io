@@ -9,7 +9,7 @@
   }
 
   /* Use a compact title style so entries are easy to scan. */
-  & :is(h2, h3) {
+  h3 {
     font-size: 16px;
     line-height: 1.35;
     font-weight: 650;
@@ -46,15 +46,6 @@
       color: var(--text-color);
       font-weight: 650;
     }
-  }
-
-  /* Limit images so the publication text remains the focus. */
-  img {
-    display: block;
-    max-width: min(100%, 200px);
-    max-height: 120px;
-    object-fit: contain;
-    margin-block-start: 10px;
   }
 }
 
@@ -96,7 +87,7 @@ details {
   .entry {
     padding-block: 8px;
 
-    & :is(h2, h3) {
+    h3 {
       font-size: 14px;
     }
   }
@@ -118,26 +109,6 @@ details {
       p:first-of-type {
         font-weight: 650;
       }
-    }
-  }
-}
-
-/* Choose one year of a whole archive page. */
-.page {
-  .links {
-    margin-block: 1rem;
-    border-block-end: 1px solid var(--divider-color);
-
-    a {
-      color: var(--blue-accent);
-      font-weight: 650;
-    }
-
-    /* Underline the active year so the current filter is visible without relying on color. */
-    & [aria-current="page"] {
-      color: var(--text-color);
-      text-decoration: underline;
-      text-underline-offset: 4px;
     }
   }
 }

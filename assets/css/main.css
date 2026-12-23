@@ -161,7 +161,7 @@ button {
     padding: 13px var(--page-gutter);
   }
 
-  /* Keep the archive navigation compact beside the initials. */
+  /* Keep the navigation compact beside the initials. */
   header {
     padding-block: 18px;
 

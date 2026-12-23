@@ -1,41 +1,33 @@
 books:
-  name: Books & Chapters
   list:
     - title: Building Electronic Health Record Databases for Research
       subtitle: Leveraging Data Science for Global Health
       year: 2020
       authors: <strong>Lucas Bulgarelli</strong>, Antonio Nunez, Rodrigo Octavio Deliberato
       url: https://link.springer.com/chapter/10.1007/978-3-030-47994-7_4
-      image: /assets/images/global-health.jpg
     - title: "Leveraging Electronic Health Records: Secondary Analysis to Improve Patient Care"
       subtitle: Survey on the Use of Information and Communication Technologies in Brazilian Healthcare Facilities - ICT in Health
       year: 2017
       authors: <strong>Lucas Bulgarelli</strong>, Rodrigo Octávio Deliberato, Ary Serpa Neto, David J Stone, Leo Anthony Celi
       url: https://cetic.br/media/docs/publicacoes/2/tic_saude_2017_livro_eletronico.pdf
-      image: /assets/images/tic-2017.png
 media:
-  name: Media
   list:
     - title: Engenharia de Machine Learning na saúde
       subtitle: Podcast (Portuguese), dados&saúde
       year: 2020
       authors: <strong>Lucas Bulgarelli</strong>
       url: https://anchor.fm/dadosesaude/episodes/33-Engenharia-de-Machine-Learning-na-sade--com-Lucas-Bulgarelli-ekctsn
-      image: /assets/images/podcast.jpg
     - title: Intercâmbio de Idiomas nas Melhores Universidades
       subtitle: Interview (Portuguese), Estudar Fora
       year: 2016
       authors: <strong>Lucas Bulgarelli</strong>
       url: https://www.estudarfora.org.br/wp-content/uploads/2016/05/Ebook_IdiomasEmUniversidades.pdf
-      image: /assets/images/estudar-fora.png
     - title: U.S. Student Exchange
       subtitle: Interview (Portuguese), Estudo no Exterior
       year: 2016
       authors: <strong>Lucas Bulgarelli</strong>
       url: https://estudonoexterior.com/project/lucas-bulgarelli-lewis-clark-college
-      image: /assets/images/estudonoexterior.png
 events:
-  name: Events
   list:
     - title: "MIMIC: Beyond the ICU"
       subtitle: MIMIA'19
@@ -43,67 +35,55 @@ events:
       location: Shenzhen, China
       authors: <strong>Lucas Bulgarelli</strong>
       url: https://www.miccai2019.org/wp-content/uploads/2019/10/MICCAI-Programme-Book1004-for-web.pdf#page=54
-      image: /assets/images/miccai-2019.jpg
     - title: MIT-Harvard Medical School Healthcare Innovation Bootcamp & Trek
       subtitle: Panelist
       year: 2019
       location: Cambridge, MA, U.S.
       authors: <strong>Lucas Bulgarelli</strong>
-      image: /assets/images/mit-bootcamp.png
     - title: "Big Data 360º"
       subtitle: II Artificial Intelligence in Healthcare Symposium and Datathon
       year: 2019
       location: Sao Paulo, Brazil
       authors: <strong>Lucas Bulgarelli</strong>
-      image: /assets/images/ii-hiae.jpeg
     - title: Building Eletronic Health Records Databases
       subtitle: Jornadas de Innovación en Salud Digital
       year: 2018
       location: Buenos Aires, Argentina
       authors: <strong>Lucas Bulgarelli</strong>, Rodrigo Octávio Deliberato
       url: https://bigdata2018.wixsite.com/bigdatabigchallenges
-      image: /assets/images/jisa.png
     - title: Datathon for Intensive Care - DAT-ICU
       subtitle: Mentor
       year: 2018
       location: Paris, France
       authors: <strong>Lucas Bulgarelli</strong>
       uri: http://blogs.aphp.fr/dat-icu/
-      image: /assets/images/dat-icu.jpg
     - title: MIT-HIAE Datathon in Healthcare
       subtitle: Mentor
       year: 2017
       location: Sao Paulo, Brazil
       authors: <strong>Lucas Bulgarelli</strong>
       url: https://www.einstein.br/pesquisa/ultimas-noticias/mit-hiae-datathon-in-healthcare
-      image: /assets/images/i-hiae.jpg
     - title: Hacking Hackatons
       subtitle: Mentor
       year: 2016
       location: Cambridge, MA, U.S.
       authors: <strong>Lucas Bulgarelli</strong>
       url: http://sana.mit.edu/node/201
-      image: /assets/images/sana.png
 courses:
-  name: Courses
   list:
     - title: "HST.953: Collaborative Data Science in Medicine"
       subtitle: Faculty, Harvard-MIT Health Sciences & Technology
       year: 2019
       url: https://criticaldata.mit.edu/blog/2019/08/06/hst-953-2019/
-      image: /assets/images/hst.svg
     - title: Collaborative Data Science for Healthcare
       subtitle: Organizer, MIT edX
       year: 2019
       url: https://www.edx.org/course/collaborative-data-science-for-healthcare
-      image: /assets/images/edx.png
     - title: Global Health Informatics to Improve Quality of Care
       subtitle: Organizer, MIT edX
       year: 2016
       url: https://www.edx.org/course/global-health-informatics-to-improve-quality-of-ca
-      image: /assets/images/edx.png
 articles:
-  name: Articles
   list:
     - title: "Assessment of Electronic Clinical Monitoring Systems in the Pediatric Intensive Care Unit: Prospective Concordance Study"
       subtitle: JMIR Formative Research

@@ -8,6 +8,10 @@ plugins:
 # Keep local working files out of the generated site.
 exclude:
   - private
+  - README.md
+  - LICENSE
+  - Gemfile
+  - Gemfile.lock
 
 # SEO tag
 # The url makes the canonical link, the sitemap and the share image absolute.
